@@ -1,3 +1,13 @@
+---
+title: RSCE Backend
+emoji: 🔬
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 8000
+pinned: false
+---
+
 # Research Synthesis & Contradiction Engine (RSCE)
 
 [![FastAPI](https://img.shields.io/badge/API-FastAPI-009688.svg?style=flat&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)

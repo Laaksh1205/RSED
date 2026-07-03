@@ -24,6 +24,10 @@ RUN pip install --upgrade pip && \
     pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu && \
     pip install .
 
+# Pre-download the DeBERTa-v3-large NLI cross-encoder at build time so cold
+# starts don't re-fetch 1.6GB on the first request.
+RUN python -c "from sentence_transformers import CrossEncoder; CrossEncoder('cross-encoder/nli-deberta-v3-large')"
+
 
 # Copy the rest of the application
 COPY . /app

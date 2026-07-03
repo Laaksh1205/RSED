@@ -8,6 +8,14 @@ from src.config import settings
 from src.pipeline import run_full_pipeline
 from src.presentation import print_cli_report, export_report_to_json
 
+# Ensure UTF-8 stdout so the rich report (✔, box-drawing glyphs) renders on
+# Windows or when output is redirected, instead of crashing with UnicodeEncodeError.
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+except (AttributeError, ValueError):
+    pass
+
 
 # Configure logging
 logging.basicConfig(level=logging.WARNING, format="%(asctime)s - %(levelname)s - %(message)s")
