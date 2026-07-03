@@ -1,6 +1,6 @@
 from typing import Literal, Annotated
 import os
-from pydantic import BeforeValidator
+from pydantic import BeforeValidator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 def parse_cors_origins(v: any) -> list[str]:
@@ -36,6 +36,11 @@ class Settings(BaseSettings):
     # LLM Config
     extraction_model: str = "gemini-2.5-flash"
     judge_model: str = "gemini-2.5-flash"
+    # Single global model override. When the LLM_MODEL env var is set, it replaces
+    # BOTH extraction_model and judge_model (i.e. every get_llm() call) — set it to a
+    # cheaper model (e.g. "gemini-2.5-flash-lite") for trial runs without touching code.
+    # Leave blank/unset to use the per-stage models above.
+    llm_model: str = ""
     llm_provider: Literal["gemini", "openai"] = "gemini"
     nli_model: str = "cross-encoder/nli-deberta-v3-large"
     gemini_rate_limit_interval: float = float(os.getenv("GEMINI_RATE_LIMIT_INTERVAL", "4.2"))
@@ -122,6 +127,15 @@ class Settings(BaseSettings):
             if email_main or key_main:
                 pairs.append((email_main, key_main))
         return pairs
+
+    @model_validator(mode="after")
+    def _apply_llm_model_override(self) -> "Settings":
+        """If LLM_MODEL is set, use it for BOTH extraction and judging (cheap trial runs)."""
+        override = self.llm_model.strip() if self.llm_model else ""
+        if override:
+            self.extraction_model = override
+            self.judge_model = override
+        return self
 
     # Configuration for Pydantic Settings
     model_config = SettingsConfigDict(
