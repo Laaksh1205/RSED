@@ -388,7 +388,7 @@ export default function Home() {
               </p>
               <div className="flex flex-wrap gap-1.5 mt-auto">
                 <span className="px-2 py-0.5 bg-zinc-950 border border-zinc-800 text-zinc-500 text-[10px] rounded font-mono">RCTs Included</span>
-                <span className="px-2 py-0.5 bg-zinc-950 border border-zinc-800 text-zinc-500 text-[10px] rounded font-mono">4 Contradictions</span>
+                <span className="px-2 py-0.5 bg-zinc-950 border border-zinc-800 text-zinc-500 text-[10px] rounded font-mono">2 Contradictions</span>
               </div>
             </button>
 
@@ -415,7 +415,7 @@ export default function Home() {
               </p>
               <div className="flex flex-wrap gap-1.5 mt-auto">
                 <span className="px-2 py-0.5 bg-zinc-950 border border-zinc-800 text-zinc-500 text-[10px] rounded font-mono">Clinical Trials</span>
-                <span className="px-2 py-0.5 bg-zinc-950 border border-zinc-800 text-zinc-500 text-[10px] rounded font-mono">3 Contradictions</span>
+                <span className="px-2 py-0.5 bg-zinc-950 border border-zinc-800 text-zinc-500 text-[10px] rounded font-mono">2 Contradictions</span>
               </div>
             </button>
 
@@ -442,7 +442,7 @@ export default function Home() {
               </p>
               <div className="flex flex-wrap gap-1.5 mt-auto">
                 <span className="px-2 py-0.5 bg-zinc-950 border border-zinc-800 text-zinc-500 text-[10px] rounded font-mono">Meta-Analyses</span>
-                <span className="px-2 py-0.5 bg-zinc-950 border border-zinc-800 text-zinc-500 text-[10px] rounded font-mono">2 Contradictions</span>
+                <span className="px-2 py-0.5 bg-zinc-950 border border-zinc-800 text-zinc-500 text-[10px] rounded font-mono">1 Contradiction</span>
               </div>
             </button>
 
@@ -498,7 +498,7 @@ export default function Home() {
                 <div>
                   <h3 className="font-semibold text-zinc-100 mb-2">LLM Genuineness Judge</h3>
                   <p className="text-zinc-400 text-sm leading-relaxed">
-                    Pairs flagged by the NLI model are evaluated by Gemini-2.5-Pro to filter out false positives caused by differing experimental scopes (e.g. human trials vs. in-vitro animal studies).
+                    Pairs flagged by the NLI model are evaluated by Gemini 2.5 Flash to filter out false positives caused by differing experimental scopes (e.g. human trials vs. in-vitro animal studies).
                   </p>
                 </div>
               </div>
@@ -524,7 +524,7 @@ export default function Home() {
           <div className="bg-gradient-to-r from-zinc-900/40 to-zinc-900/10 border border-zinc-900 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-around gap-8 text-center md:text-left">
             <div>
               <div className="text-3xl md:text-4xl font-extrabold text-white font-mono bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-indigo-400">
-                87.3%
+                87.1%
               </div>
               <div className="text-xs font-semibold text-zinc-400 uppercase tracking-widest mt-1">
                 SciFact Precision
@@ -552,13 +552,13 @@ export default function Home() {
 
             <div>
               <div className="text-3xl md:text-4xl font-extrabold text-white font-mono bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-purple-400">
-                ~20 min
+                ~30 min
               </div>
               <div className="text-xs font-semibold text-zinc-400 uppercase tracking-widest mt-1">
                 Processing Latency
               </div>
               <div className="text-zinc-500 text-xs mt-1 max-w-[12rem] mx-auto md:mx-0">
-                For a full 25-paper run on local CPU
+                For a full 25-paper run (CPU-bound NLI scoring)
               </div>
             </div>
           </div>

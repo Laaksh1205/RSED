@@ -177,6 +177,7 @@ data/scifact/
 
 # Local tooling and editor/assistant config (not part of the application)
 /.agents/
+/.cc-history/
 .graphifyignore
 **/AGENTS.md
 **/CLAUDE.md
